@@ -385,3 +385,35 @@ class _GameState extends State<Game> {
   }
 }
 ```
+
+### Adding Time Travel
+
+#### 12. Convert gameData to list of steps and add current step variable
+
+```dart
+class _GameState extends State<Game> {
+  List<List<String>> _gameData = [
+    List.generate(9, (index) => null),
+  ];
+  bool _isXTurn = true;
+  int _currentStep = 0;
+```
+
+```dart
+void _handleTap(int index) {
+  final squares = _gameData[_currentStep];
+  final winner = _calculateWinner(squares);
+  if (squares[index] != null || winner != null) {
+    return null;
+  }
+
+  final newSqaures = squares.sublist(0);
+  newSqaures[index] = _isXTurn ? "X" : "O";
+
+  setState(() {
+    _gameData.add(newSqaures);
+    _currentStep++;
+    _isXTurn = !_isXTurn;
+  });
+}
+```
