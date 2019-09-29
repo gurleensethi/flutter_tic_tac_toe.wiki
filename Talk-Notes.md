@@ -256,3 +256,132 @@ void _handleTap(int index) {
   });
 }
 ```
+
+#### 10. Show current turn
+
+```dart
+class _GameState extends State<Game> {
+  List<String> _gameData = List.generate(9, (index) => null);
+  bool _isXTurn = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Column(
+        children: <Widget>[
+          Board(
+            data: _gameData,
+            onTap: _handleTap,
+          ),
+          Text(_getTurn()),
+        ],
+      ),
+    );
+  }
+
+  String _getTurn() {
+    return "Current turn is ${_isXTurn ? "X" : "O"}";
+  }
+
+  void _handleTap(int index) {
+    if (_gameData[index] != null) {
+      return null;
+    }
+    _gameData[index] = _isXTurn ? "X" : "O";
+    setState(() {
+      _isXTurn = !_isXTurn;
+    });
+  }
+}
+```
+
+#### 11. Calculate Winner
+
+```dart
+String _calculateWinner(List<String> squares) {
+  const lines = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ];
+
+  for (int i = 0; i < lines.length; i++) {
+    List<int> line = lines[i];
+    if (squares[line[0]] == squares[line[1]] &&
+        squares[line[1]] == squares[line[2]]) {
+      return squares[line[0]];
+    }
+  }
+
+  return null;
+}
+```
+
+```dart
+class _GameState extends State<Game> {
+  List<String> _gameData = List.generate(9, (index) => null);
+  bool _isXTurn = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Column(
+        children: <Widget>[
+          Board(
+            data: _gameData,
+            onTap: _handleTap,
+          ),
+          Text(_getTurn()),
+        ],
+      ),
+    );
+  }
+
+  String _getTurn() {
+    final winner = _calculateWinner(this._gameData);
+    if (winner != null) {
+      return "Winner is $winner";
+    }
+    return "Current turn is ${_isXTurn ? "X" : "O"}";
+  }
+
+  void _handleTap(int index) {
+    final winner = _calculateWinner(this._gameData);
+    if (_gameData[index] != null || winner != null) {
+      return null;
+    }
+    _gameData[index] = _isXTurn ? "X" : "O";
+    setState(() {
+      _isXTurn = !_isXTurn;
+    });
+  }
+
+  String _calculateWinner(List<String> squares) {
+    const lines = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6],
+    ];
+
+    for (int i = 0; i < lines.length; i++) {
+      List<int> line = lines[i];
+      if (squares[line[0]] == squares[line[1]] &&
+          squares[line[1]] == squares[line[2]]) {
+        return squares[line[0]];
+      }
+    }
+
+    return null;
+  }
+}
+```
