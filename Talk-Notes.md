@@ -417,3 +417,76 @@ void _handleTap(int index) {
   });
 }
 ```
+
+#### 13. Add as list of buttons to display game data history
+
+```dart
+class _GameState extends State<Game> {
+  List<List<String>> _gameData = [
+    List.generate(9, (index) => null),
+  ];
+  bool _isXTurn = true;
+  int _currentStep = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Column(
+        children: <Widget>[
+          Board(
+            data: _gameData[_currentStep],
+            onTap: _handleTap,
+          ),
+          Text(_getTurn()),
+          Expanded(
+            child: ListView.builder(
+              itemCount: _gameData.length,
+              itemBuilder: (context, index) {
+                return RaisedButton(
+                  child: Text('Step $index'),
+                  onPressed: () {},
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+#### 14. Change the current step when a button in list is tapped
+
+```dart
+Expanded(
+  child: ListView.builder(
+    itemCount: _gameData.length,
+    itemBuilder: (context, index) {
+      return RaisedButton(
+        child: Text('Step $index'),
+        onPressed: () {
+          setState(() {
+            _currentStep = index;
+          });
+        },
+      );
+    },
+  ),
+),
+```
+
+#### 15. Don't add the squares directly, instead replace the squares
+
+```dart
+void _handleTap(int index) {
+
+  ...
+
+  setState(() {
+    _gameData.replaceRange(_currentStep + 1, _gameData.length, [newSqaures]);
+    _currentStep++;
+    _isXTurn = !_isXTurn;
+  });
+}
+```
